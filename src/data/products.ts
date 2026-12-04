@@ -14,6 +14,7 @@ export type Product = {
   longevity: string;
   size: string;
   featured?: boolean;
+  onSale?: boolean;
 };
 
 export const products: Product[] = [
@@ -32,6 +33,7 @@ export const products: Product[] = [
     occasion: "Daily, Outdoor, Sport",
     longevity: "4 – 6 Hours",
     size: "30 ml Extrait de Parfum",
+    onSale: true,
   },
   {
     slug: "ethereal-kiss",
@@ -81,6 +83,7 @@ export const products: Product[] = [
     longevity: "4 – 6 Hours",
     size: "50 ml Extrait de Parfum",
     featured: true,
+    onSale: true,
   },
   {
     slug: "roughe",
@@ -118,6 +121,15 @@ export const products: Product[] = [
 
 export function getProduct(slug: string) {
   return products.find((p) => p.slug === slug);
+}
+
+export function parseIDR(price: string): number {
+  const digits = price.replace(/[^\d]/g, "");
+  return Number.parseInt(digits, 10) || 0;
+}
+
+export function formatIDR(amount: number): string {
+  return `Rp ${amount.toLocaleString("id-ID")}`;
 }
 
 export const socialLinks = [

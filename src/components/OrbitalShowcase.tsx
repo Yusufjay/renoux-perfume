@@ -312,6 +312,16 @@ export default function OrbitalShowcase() {
             className="pointer-events-auto"
             data-no-drag="true"
           >
+            <div className="flex flex-wrap items-center gap-1.5 mb-2.5">
+              <span className="bg-[#1A1A1D]/92 backdrop-blur-md text-white text-[9px] font-medium tracking-[0.22em] uppercase px-3 py-1 rounded-full border border-white/10 shadow-sm">
+                BEST SELLER
+              </span>
+              {activeProduct.onSale && (
+                <span className="bg-[#E84A1B]/95 backdrop-blur-md text-white text-[9px] font-medium tracking-[0.22em] uppercase px-3 py-1 rounded-full border border-white/15 shadow-sm">
+                  ON SALE
+                </span>
+              )}
+            </div>
             <p className="text-xs text-[#737373] mb-1.5">
               {activeProduct.size}
             </p>

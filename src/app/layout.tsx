@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Montserrat } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
+import { CartProvider } from "@/context/CartContext";
 import Preloader from "@/components/Preloader";
 import Navbar from "@/components/Navbar";
 
@@ -62,10 +63,12 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col font-sans bg-[#F4F4F1] text-[#141414] overflow-x-clip selection:bg-[#141414] selection:text-[#F4F4F1]">
         <SmoothScroll>
-          <Preloader>
-            <Navbar />
-            {children}
-          </Preloader>
+          <CartProvider>
+            <Preloader>
+              <Navbar />
+              {children}
+            </Preloader>
+          </CartProvider>
         </SmoothScroll>
       </body>
     </html>

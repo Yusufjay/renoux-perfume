@@ -315,6 +315,16 @@ export default function CollectionGrid() {
                 }}
                 className="absolute w-[220px] sm:w-[270px] md:w-[330px] aspect-[3/4] bg-transparent focus:outline-none cursor-pointer will-change-transform"
               >
+                <div className="absolute top-1 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 pointer-events-none">
+                  <span className="whitespace-nowrap bg-[#1A1A1D]/92 backdrop-blur-md text-white text-[9px] font-medium tracking-[0.22em] uppercase px-2.5 py-0.5 rounded-full border border-white/10 shadow-sm">
+                    BEST SELLER
+                  </span>
+                  {product.onSale && (
+                    <span className="whitespace-nowrap bg-[#E84A1B]/95 backdrop-blur-md text-white text-[9px] font-medium tracking-[0.22em] uppercase px-2.5 py-0.5 rounded-full border border-white/15 shadow-sm">
+                      ON SALE
+                    </span>
+                  )}
+                </div>
                 <Image
                   src={cutoutMap[product.slug]}
                   alt={product.name}
@@ -341,6 +351,16 @@ export default function CollectionGrid() {
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.22 }}
             >
+              <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
+                <span className="bg-[#1A1A1D]/92 backdrop-blur-md text-white text-[9px] font-medium tracking-[0.22em] uppercase px-3 py-1 rounded-full border border-white/10 shadow-sm">
+                  BEST SELLER
+                </span>
+                {activeProduct.onSale && (
+                  <span className="bg-[#E84A1B]/95 backdrop-blur-md text-white text-[9px] font-medium tracking-[0.22em] uppercase px-3 py-1 rounded-full border border-white/15 shadow-sm">
+                    ON SALE
+                  </span>
+                )}
+              </div>
               <div className="flex items-baseline gap-3">
                 <h2 className="text-xl md:text-2xl font-medium text-[#141414]">
                   {activeProduct.name}

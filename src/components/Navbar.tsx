@@ -1,10 +1,12 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { ShoppingBag } from "lucide-react";
+import { useCart } from "@/context/CartContext";
 
 const islandLinks = [
   { title: "Home", href: "/" },
@@ -14,6 +16,7 @@ const islandLinks = [
 
 export default function Navbar() {
   const pathname = usePathname();
+  const { totalCount } = useCart();
   const [hidden, setHidden] = useState(false);
   const [isOnDark, setIsOnDark] = useState(false);
   const { scrollY } = useScroll();
@@ -98,8 +101,8 @@ export default function Navbar() {
         </span>
       </Link>
 
-      {/* Right: Shop Pill Button (adapts contrast to background) */}
-      <div className="order-2 md:order-3 md:justify-self-end pointer-events-auto">
+      {/* Right: Shop Pill + Icon-Only Cart Button with Animated Count Badge */}
+      <div className="order-2 md:order-3 md:justify-self-end pointer-events-auto flex items-center gap-2.5">
         <Link
           href="/collection"
           className={`inline-block rounded-full px-5 py-2 text-xs font-medium transition-colors duration-300 shadow-[0_8px_20px_-6px_rgba(0,0,0,0.28)] ${
@@ -109,6 +112,32 @@ export default function Navbar() {
           }`}
         >
           Shop
+        </Link>
+
+        <Link
+          href="/cart"
+          aria-label="Shopping cart"
+          className={`relative w-9 h-9 rounded-full flex items-center justify-center border transition-colors duration-300 shadow-[0_8px_20px_-6px_rgba(0,0,0,0.22)] ${
+            isOnDark
+              ? "bg-white/10 border-white/20 text-white hover:bg-white hover:text-[#141414]"
+              : "bg-white/85 border-black/15 text-[#141414] hover:bg-[#141414] hover:text-white"
+          }`}
+        >
+          <ShoppingBag className="w-4 h-4" />
+          <AnimatePresence mode="popLayout">
+            {totalCount > 0 && (
+              <motion.span
+                key={totalCount}
+                initial={{ scale: 0.3, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.3, opacity: 0 }}
+                transition={{ type: "spring", stiffness: 450, damping: 18 }}
+                className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#E84A1B] text-white text-[10px] font-semibold flex items-center justify-center leading-none shadow-sm tabular-nums"
+              >
+                {totalCount > 99 ? "99+" : totalCount}
+              </motion.span>
+            )}
+          </AnimatePresence>
         </Link>
       </div>
 

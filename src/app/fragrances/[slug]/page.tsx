@@ -30,6 +30,6 @@ export default async function FragranceDetailPage({
   const product = getProduct(slug);
   if (!product) notFound();
 
-  const others = products.filter((p) => p.slug !== slug).slice(0, 3);
+  const others = products.filter((p) => p.slug !== slug);
   return <ProductDetail product={product} others={others} />;
 }
